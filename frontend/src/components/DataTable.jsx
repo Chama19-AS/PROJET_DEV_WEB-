@@ -15,7 +15,7 @@ function DataTable({ columns, data }) {
       </thead>
       <tbody>
         {data.map((row, index) => (
-          <tr key={row._id || index}>
+          <tr key={row.id || index}>
             {columns.map((col) => (
               <td key={col.key}>{row[col.key]}</td>
             ))}

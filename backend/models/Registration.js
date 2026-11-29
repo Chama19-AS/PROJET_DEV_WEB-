@@ -1,13 +1,16 @@
-import mongoose from 'mongoose';
+import { DataTypes } from "sequelize";
+import connection from "../db.js";
 
-const registrationSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  event: { type: mongoose.Schema.Types.ObjectId, ref: 'Event', required: true },
-  status: { type: String, default: 'active' }, // active ou cancelled
-}, { timestamps: true });
+const Registration = connection.define("Registration", {
+  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  userId: { type: DataTypes.INTEGER, allowNull: false },
+  eventId: { type: DataTypes.INTEGER, allowNull: false },
+  status: { type: DataTypes.STRING, defaultValue: "active" }, // active ou cancelled
+}, {
+  indexes: [
+    // empêche de s'inscrire 2 fois au même événement
+    { unique: true, fields: ["userId", "eventId"] },
+  ],
+});
 
-// empêche de s'inscrire 2 fois au même événement
-registrationSchema.index({ user: 1, event: 1 }, { unique: true });
-
-const Registration = mongoose.model('Registration', registrationSchema);
 export default Registration;
