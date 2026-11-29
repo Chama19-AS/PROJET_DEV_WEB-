@@ -1,7 +1,8 @@
 
 import { Model, DataTypes } from "sequelize";
-import connection from "./db.js";
+import connection from "../db.js";
 import bcrypt from "bcryptjs";
+
 
 class User extends Model {
     async comparePassword(password) {
