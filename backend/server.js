@@ -1,7 +1,6 @@
 
 import express from "express";
 import connection from "./db.js";
-import User from "./models/User.js"
 
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
@@ -13,12 +12,11 @@ app.use(express.json());
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT ;
 
 async function startServer() {
     try {
         await connection.authenticate();
-        await connection.sync();
         console.log("Connexion à PostgreSQL réussie");
 
         app.listen(PORT, () => {

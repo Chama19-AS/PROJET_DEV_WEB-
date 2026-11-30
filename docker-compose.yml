@@ -1,0 +1,17 @@
+
+services:
+  database:
+    image: postgres:19
+    container_name: eventify-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eventify
+      POSTGRES_USER: eventify_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - eventify_data:/var/lib/postgresql
+
+volumes:
+  eventify_data:

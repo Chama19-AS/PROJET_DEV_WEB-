@@ -4,6 +4,7 @@ import connection from "../db.js";
 import bcrypt from "bcryptjs";
 
 
+
 class User extends Model {
     async comparePassword(password) {
         return bcrypt.compare(password, this.password);
