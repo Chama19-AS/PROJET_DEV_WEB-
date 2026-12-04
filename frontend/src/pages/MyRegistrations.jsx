@@ -4,6 +4,7 @@ import {
   getMyRegistrations,
   cancelRegistration,
 } from "../services/registrationService";
+import "./Registrations.css";
 
 function MyRegistrations() {
   const [registrations, setRegistrations] = useState([]);
@@ -40,25 +41,31 @@ function MyRegistrations() {
   }
 
   if (loading) {
-    return <p>Chargement...</p>;
+    return <p className="page-message">Chargement...</p>;
   }
 
   return (
-    <div>
+    <div className="page-inscriptions">
       <h1>Mes inscriptions</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="message-erreur">{error}</p>}
 
-      {registrations.length === 0 ? (
-        <p>Tu n'es inscrit à aucun événement pour le moment.</p>
-      ) : (
-        registrations.map((registration) => (
-          <RegistrationCard
-            key={registration.id}
-            registration={registration}
-            onCancel={handleCancel}
-          />
-        ))
+      {!error && registrations.length === 0 && (
+        <p className="message-vide">
+          Tu n'es inscrit à aucun événement pour le moment.
+        </p>
+      )}
+
+      {registrations.length > 0 && (
+        <div className="liste-cartes">
+          {registrations.map((registration) => (
+            <RegistrationCard
+              key={registration.id}
+              registration={registration}
+              onCancel={handleCancel}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

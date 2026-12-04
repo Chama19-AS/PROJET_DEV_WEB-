@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import DataTable from "../components/DataTable";
 import { getAllRegistrations } from "../services/registrationService";
+import "./Registrations.css";
 
 function AdminDashboard() {
   const [registrations, setRegistrations] = useState([]);
@@ -23,7 +24,7 @@ function AdminDashboard() {
   }, []);
 
   if (loading) {
-    return <p>Chargement...</p>;
+    return <p className="page-message">Chargement...</p>;
   }
 
   // les 3 indicateurs
@@ -48,15 +49,24 @@ function AdminDashboard() {
   }));
 
   return (
-    <div>
+    <div className="page-inscriptions">
       <h1>Administration</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="message-erreur">{error}</p>}
 
-      <div>
-        <p>Inscriptions au total : {total}</p>
-        <p>Inscriptions actives : {actives}</p>
-        <p>Inscriptions annulées : {annulees}</p>
+      <div className="compteurs">
+        <div className="compteur">
+          <p className="compteur-nombre">{total}</p>
+          <p>Inscriptions au total</p>
+        </div>
+        <div className="compteur">
+          <p className="compteur-nombre">{actives}</p>
+          <p>Inscriptions actives</p>
+        </div>
+        <div className="compteur">
+          <p className="compteur-nombre">{annulees}</p>
+          <p>Inscriptions annulées</p>
+        </div>
       </div>
 
       <DataTable columns={columns} data={rows} />
