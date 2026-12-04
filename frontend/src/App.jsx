@@ -5,6 +5,7 @@ import logo from "./assets/logo-eventify.png";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
+import MyRegistrations from "./pages/MyRegistrations";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
@@ -41,8 +42,12 @@ function App() {
                             </li>
 
                             <li>
-                                <Link to="/profile">Mon profil</Link>
-                            </li>
+                               <Link to="/profile">Mon profil</Link>
+                           </li>
+
+                          <li>
+                            <Link to="/my-registrations">Mes inscriptions</Link>
+                         </li>
                         </ul>
                     </nav>
 
@@ -66,6 +71,15 @@ function App() {
                                     <Profile />
                                 </ProtectedRoute>
                             }
+                        />
+
+                        <Route
+                            path="/my-registrations"
+                            element={
+                                 <ProtectedRoute>
+                                    <MyRegistrations />
+                                 </ProtectedRoute>
+                       }
                         />
                     </Routes>
                 </main>
