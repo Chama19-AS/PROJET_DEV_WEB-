@@ -1,3 +1,5 @@
+import User from "./User.js";
+import Event from "./Event.js";
 import { DataTypes } from "sequelize";
 import connection from "../db.js";
 
@@ -13,4 +15,6 @@ const Registration = connection.define("Registration", {
   ],
 });
 
+Registration.belongsTo(User, { foreignKey: "userId", as: "user" });
+Registration.belongsTo(Event, { foreignKey: "eventId", as: "event" });
 export default Registration;
