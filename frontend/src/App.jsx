@@ -5,6 +5,8 @@ import logo from "./assets/logo-eventify.png";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
+import MyRegistrations from "./pages/MyRegistrations";
+import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
@@ -40,7 +42,15 @@ function App() {
                             </li>
 
                             <li>
-                                <Link to="/profile">Mon profil</Link>
+                               <Link to="/profile">Mon profil</Link>
+                           </li>
+
+                            <li>
+                               <Link to="/my-registrations">Mes inscriptions</Link>
+                            </li>
+                         
+                            <li>
+                               <Link to="/admin">Administration</Link>
                             </li>
                         </ul>
                     </nav>
@@ -66,15 +76,34 @@ function App() {
                                 </ProtectedRoute>
                             }
                         />
-                    </Routes>
-                </main>
 
-                <footer className="footer">
-                    © 2026 Eventify - Découvrez. Participez. Partagez.
-                </footer>
+                        <Route
+                            path="/my-registrations"
+                            element={
+                                 <ProtectedRoute>
+                                    <MyRegistrations />
+                                 </ProtectedRoute>
+                        }
+                        />
 
-            </div>
-        </BrowserRouter>
+                        <Route                                    
+                            path="/admin"
+                            element={
+                                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                                   <AdminDashboard />
+                                </ProtectedRoute>
+                             }
+                        />
+
+                       </Routes>
+                     </main>
+
+                     <footer className="footer">
+                     © 2026 Eventify - Découvrez. Participez. Partagez.
+                     </footer>
+
+                     </div>
+                     </BrowserRouter>
     );
 }
 
