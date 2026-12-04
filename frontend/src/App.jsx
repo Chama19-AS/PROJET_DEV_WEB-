@@ -6,6 +6,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import MyRegistrations from "./pages/MyRegistrations";
+import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
@@ -45,9 +46,13 @@ function App() {
                                <Link to="/profile">Mon profil</Link>
                            </li>
 
-                          <li>
-                            <Link to="/my-registrations">Mes inscriptions</Link>
-                         </li>
+                            <li>
+                               <Link to="/my-registrations">Mes inscriptions</Link>
+                            </li>
+                         
+                            <li>
+                               <Link to="/admin">Administration</Link>
+                            </li>
                         </ul>
                     </nav>
 
@@ -79,17 +84,27 @@ function App() {
                                  <ProtectedRoute>
                                     <MyRegistrations />
                                  </ProtectedRoute>
-                       }
+                        }
                         />
-                    </Routes>
-                </main>
 
-                <footer className="footer">
-                    © 2026 Eventify - Découvrez. Participez. Partagez.
-                </footer>
+                        <Route                                    
+                            path="/admin"
+                            element={
+                                <ProtectedRoute allowedRoles={["ADMIN"]}>
+                                   <AdminDashboard />
+                                </ProtectedRoute>
+                             }
+                        />
 
-            </div>
-        </BrowserRouter>
+                       </Routes>
+                     </main>
+
+                     <footer className="footer">
+                     © 2026 Eventify - Découvrez. Participez. Partagez.
+                     </footer>
+
+                     </div>
+                     </BrowserRouter>
     );
 }
 
