@@ -1,10 +1,9 @@
-// backend/routes/categoryRoutes.js
+
 const express = require('express');
 const router = express.Router();
 const Category = require('../models/Category');
 const { protect, isAdmin } = require('../middlewares/authMiddleware'); // à adapter selon les noms exportés
 
-// GET /api/categories - Liste publique des catégories
 router.get('/', async (req, res) => {
   try {
     const categories = await Category.findAll({
@@ -16,7 +15,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /api/categories - Création réservée aux administrateurs
 router.post('/', protect, isAdmin, async (req, res) => {
   try {
     const { name, description } = req.body;

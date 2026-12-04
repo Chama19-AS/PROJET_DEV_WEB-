@@ -1,12 +1,11 @@
 
-/* Structure générale de l'application */
+
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Barre de navigation */
 .navbar {
   width: 100%;
   min-height: 76px;
@@ -18,7 +17,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* Logo Eventify */
 .navbar-logo {
   color: var(--primary-dark);
   font-size: 26px;
@@ -32,8 +30,6 @@
   object-fit: contain;
 }
 
-
-/* Liens de navigation */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -54,7 +50,6 @@
   color: var(--primary);
 }
 
-/* Bouton de connexion */
 .navbar-button {
   background: var(--primary);
   color: var(--white);
@@ -69,13 +64,11 @@
   background: var(--primary-dark);
 }
 
-/* Contenu principal */
 .main-content {
   flex: 1;
   width: 100%;
 }
 
-/* Pied de page */
 .footer {
   background: var(--primary-dark);
   color: var(--white);
@@ -84,7 +77,6 @@
   font-size: 13px;
 }
 
-/* Adaptation aux écrans mobiles */
 @media (max-width: 768px) {
   .navbar {
     padding: 15px 5%;

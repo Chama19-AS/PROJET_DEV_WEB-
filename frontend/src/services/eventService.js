@@ -1,4 +1,4 @@
-// frontend/src/services/eventService.js
+
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const getAuthHeaders = () => {
@@ -14,7 +14,6 @@ export const getEvents = async (filters = {}) => {
   if (filters.search) params.append('search', filters.search);
   if (filters.categoryId) params.append('categoryId', filters.categoryId);
   if (filters.date) params.append('date', filters.date);
-
   const query = params.toString() ? `?${params.toString()}` : '';
   const response = await fetch(`${API_URL}/events${query}`);
   if (!response.ok) throw new Error('Erreur lors du chargement des événements');

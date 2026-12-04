@@ -1,12 +1,12 @@
-// backend/routes/eventRoutes.js
+
 const express = require('express');
 const { Op } = require('sequelize');
 const router = express.Router();
 const Event = require('../models/Event');
 const Category = require('../models/Category');
-const { protect, isAdmin } = require('../middlewares/authMiddleware'); // à adapter selon les noms exportés
+const { protect, isAdmin } = require('../middlewares/authMiddleware');
 
-// GET /api/events - Liste + recherche + filtres (catégorie, date)
+
 router.get('/', async (req, res) => {
   try {
     const { search, categoryId, date } = req.query;
@@ -42,7 +42,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/events/:id - Détail d'un événement
 router.get('/:id', async (req, res) => {
   try {
     const event = await Event.findByPk(req.params.id, {

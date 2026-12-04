@@ -8,7 +8,7 @@ function RegistrationCard({ registration, onCancel }) {
       <p>Lieu : {event.location}</p>
       <p>Statut : {registration.status === 'active' ? 'Inscrit' : 'Annulée'}</p>
 
-      {/* le bouton annuler ne s'affiche que si l'inscription est active */}
+     
       {registration.status === 'active' && (
         <button onClick={() => onCancel(registration.id)}>Annuler</button>
       )}

@@ -1,4 +1,4 @@
-// frontend/src/components/EventForm.jsx
+
 import { useState, useEffect } from 'react';
 
 export default function EventForm({ categories = [], initialData = null, onSubmit, onCancel }) {

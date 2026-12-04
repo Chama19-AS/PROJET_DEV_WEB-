@@ -8,7 +8,6 @@ import Profile from "./pages/Profile";
 import MyRegistrations from "./pages/MyRegistrations";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
-
 import "./App.css";
 
 function App() {
