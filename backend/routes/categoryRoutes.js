@@ -2,7 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const Category = require('../models/Category');
-const { protect, isAdmin } = require('../middlewares/authMiddleware'); // à adapter selon les noms exportés
+const { protect, isAdmin } = require('../middlewares/authMiddleware'); 
 
 router.get('/', async (req, res) => {
   try {

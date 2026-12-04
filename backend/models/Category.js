@@ -1,6 +1,6 @@
 // backend/models/Category.js
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database'); // à adapter selon votre fichier db
+const sequelize = require('../config/database'); 
 
 const Category = sequelize.define('Category', {
   name: {

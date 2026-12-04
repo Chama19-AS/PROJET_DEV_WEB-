@@ -4,8 +4,7 @@ const { Op } = require('sequelize');
 const router = express.Router();
 const Event = require('../models/Event');
 const Category = require('../models/Category');
-const { protect, isAdmin } = require('../middlewares/authMiddleware');
-
+const { protect, isAdmin } = require('../middlewares/authMiddleware'); 
 
 router.get('/', async (req, res) => {
   try {
