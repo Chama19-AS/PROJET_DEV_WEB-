@@ -1,3 +1,5 @@
+import './RegistrationCard.css';
+
 function RegistrationCard({ registration, onCancel }) {
   const event = registration.event;
 
@@ -6,11 +8,17 @@ function RegistrationCard({ registration, onCancel }) {
       <h3>{event.title}</h3>
       <p>Date : {new Date(event.date).toLocaleDateString('fr-FR')}</p>
       <p>Lieu : {event.location}</p>
-      <p>Statut : {registration.status === 'active' ? 'Inscrit' : 'Annulée'}</p>
 
-     
+      {registration.status === 'active' ? (
+        <p className="statut-actif">Statut : Inscrit</p>
+      ) : (
+        <p className="statut-annule">Statut : Annulée</p>
+      )}
+
       {registration.status === 'active' && (
-        <button onClick={() => onCancel(registration.id)}>Annuler</button>
+        <button className="bouton-annuler" onClick={() => onCancel(registration.id)}>
+          Annuler
+        </button>
       )}
     </div>
   );

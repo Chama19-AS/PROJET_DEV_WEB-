@@ -1,0 +1,27 @@
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+.data-table th {
+  background: var(--primary-dark);
+  color: var(--white);
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.data-table tbody tr:hover {
+  background: var(--background);
+}
+
+.data-table-vide {
+  color: var(--text-secondary);
+}

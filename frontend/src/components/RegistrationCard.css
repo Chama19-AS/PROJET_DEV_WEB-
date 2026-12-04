@@ -1,0 +1,41 @@
+.registration-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+.registration-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary-dark);
+}
+
+.registration-card p {
+  margin: 4px 0;
+  color: var(--text-secondary);
+}
+
+.registration-card .statut-actif {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.registration-card .statut-annule {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.bouton-annuler {
+  margin-top: 10px;
+  background: var(--secondary);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.bouton-annuler:hover {
+  opacity: 0.9;
+}

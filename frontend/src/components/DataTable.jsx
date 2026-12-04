@@ -1,11 +1,13 @@
+import './DataTable.css';
+
 function DataTable({ columns, data }) {
-  // si y'a rien à afficher
+ 
   if (data.length === 0) {
-    return <p>Aucune donnée à afficher.</p>;
+    return <p className="data-table-vide">Aucune donnée à afficher.</p>;
   }
 
   return (
-    <table>
+    <table className="data-table">
       <thead>
         <tr>
           {columns.map((col) => (

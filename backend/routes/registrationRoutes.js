@@ -101,7 +101,6 @@ router.get("/admin/registrations", checkUser, checkAdmin, async (req, res) => {
   }
 });
 
-// admin : participants d'un événement
 router.get("/admin/events/:id/participants", checkUser, checkAdmin, async (req, res) => {
   try {
     const registrations = await Registration.findAll({
