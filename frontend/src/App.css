@@ -1,0 +1,103 @@
+
+/* Structure générale de l'application */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barre de navigation */
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Logo Eventify */
+.navbar-logo {
+  color: var(--primary-dark);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.navbar-logo img {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* Liens de navigation */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links a {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--primary);
+}
+
+/* Bouton de connexion */
+.navbar-button {
+  background: var(--primary);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.navbar-button:hover {
+  background: var(--primary-dark);
+}
+
+/* Contenu principal */
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Pied de page */
+.footer {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: 25px 6%;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Adaptation aux écrans mobiles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+  }
+}
