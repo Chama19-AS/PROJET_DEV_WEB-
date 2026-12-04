@@ -1,0 +1,77 @@
+
+import { useEffect, useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { getCurrentUser, logout } from "../services/authService";
+
+function ProtectedRoute({ children, allowedRoles }) {
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    const location = useLocation();
+
+    useEffect(() => {
+        let active = true;
+
+        async function verifyUser() {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                if (active) setLoading(false);
+                return;
+            }
+
+            try {
+                const data = await getCurrentUser();
+
+                // Le backend peut renvoyer directement l'utilisateur
+                // ou le placer dans une propriété "user".
+                const currentUser = data.user ?? data;
+
+                if (active) {
+                    setUser(currentUser);
+                }
+            } catch (error) {
+                logout();
+
+                if (active) {
+                    setUser(null);
+                }
+            } finally {
+                if (active) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        verifyUser();
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    if (loading) {
+        return <p>Vérification de votre connexion...</p>;
+    }
+
+    if (!user) {
+        return (
+            <Navigate
+                to="/login"
+                replace
+                state={{ from: location }}
+            />
+        );
+    }
+
+    if (
+        allowedRoles &&
+        !allowedRoles.includes(user.role)
+    ) {
+        return <Navigate to="/" replace />;
+    }
+
+    return children;
+}
+
+export default ProtectedRoute;
