@@ -1,9 +1,9 @@
-// backend/models/Event.js
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database'); 
-const Category = require('./Category');
 
-const Event = sequelize.define('Event', {
+import { DataTypes } from "sequelize";
+import connection from "../db.js";
+import Category from "./Category.js";
+
+const Event = connection.define("Event", {
   title: {
     type: DataTypes.STRING(150),
     allowNull: false,
@@ -35,15 +35,15 @@ const Event = sequelize.define('Event', {
     allowNull: false,
     references: {
       model: Category,
-      key: 'id',
+      key: "id",
     },
   },
 }, {
-  tableName: 'events',
+  tableName: "events",
   timestamps: true,
 });
 
-Category.hasMany(Event, { foreignKey: 'categoryId', as: 'events' });
-Event.belongsTo(Category, { foreignKey: 'categoryId', as: 'category' });
+Category.hasMany(Event, { foreignKey: "categoryId", as: "events" });
+Event.belongsTo(Category, { foreignKey: "categoryId", as: "category" });
 
-module.exports = Event;
+export default Event;
