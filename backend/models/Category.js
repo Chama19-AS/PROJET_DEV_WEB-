@@ -1,8 +1,8 @@
-// backend/models/Category.js
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database'); 
 
-const Category = sequelize.define('Category', {
+import { DataTypes } from "sequelize";
+import connection from "../db.js";
+
+const Category = connection.define("Category", {
   name: {
     type: DataTypes.STRING(100),
     allowNull: false,
@@ -16,8 +16,8 @@ const Category = sequelize.define('Category', {
     allowNull: true,
   },
 }, {
-  tableName: 'categories',
+  tableName: "categories",
   timestamps: true,
 });
 
-module.exports = Category;
+export default Category;
