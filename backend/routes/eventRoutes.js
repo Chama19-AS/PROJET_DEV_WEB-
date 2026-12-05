@@ -1,10 +1,12 @@
 
-const express = require('express');
-const { Op } = require('sequelize');
+import express from 'express';
+import { Op } from 'sequelize';
+import Event from '../models/Event.js';
+import Category from '../models/Category.js';
+import checkUser from '../middlewares/authMiddleware.js';
+import checkAdmin from '../middlewares/adminMiddleware.js';
+
 const router = express.Router();
-const Event = require('../models/Event');
-const Category = require('../models/Category');
-const { protect, isAdmin } = require('../middlewares/authMiddleware'); 
 
 router.get('/', async (req, res) => {
   try {
@@ -58,7 +60,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /api/events - Création réservée aux administrateurs
-router.post('/', protect, isAdmin, async (req, res) => {
+router.post('/', checkUser, checkAdmin, async (req, res) => {
   try {
     const { title, description, date, location, capacity, categoryId } = req.body;
     const event = await Event.create({
@@ -76,7 +78,7 @@ router.post('/', protect, isAdmin, async (req, res) => {
 });
 
 // PUT /api/events/:id - Modification réservée aux administrateurs
-router.put('/:id', protect, isAdmin, async (req, res) => {
+router.put('/:id', checkUser, checkAdmin, async (req, res) => {
   try {
     const event = await Event.findByPk(req.params.id);
     if (!event) {
@@ -91,7 +93,7 @@ router.put('/:id', protect, isAdmin, async (req, res) => {
 });
 
 // DELETE /api/events/:id - Suppression réservée aux administrateurs
-router.delete('/:id', protect, isAdmin, async (req, res) => {
+router.delete('/:id', checkUser, checkAdmin, async (req, res) => {
   try {
     const event = await Event.findByPk(req.params.id);
     if (!event) {
@@ -105,4 +107,4 @@ router.delete('/:id', protect, isAdmin, async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

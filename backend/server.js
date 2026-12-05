@@ -5,6 +5,8 @@ import connection from "./db.js";
 import registrationRoutes from "./routes/registrationRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.use(express.json());
 
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
+app.use("/events", eventRoutes);
+app.use("/categories", categoryRoutes);
 app.use("/", registrationRoutes);
 
 const PORT = process.env.PORT || 3000;

@@ -7,6 +7,8 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import MyRegistrations from "./pages/MyRegistrations";
 import AdminDashboard from "./pages/AdminDashboard";
+import Events from "./pages/Events";
+import EventDetails from "./pages/EventDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
@@ -65,6 +67,10 @@ function App() {
                         />
 
                         <Route path="/login" element={<Login />} />
+
+                        <Route path="/events" element={<Events />} />
+                        
+                        <Route path="/events/:id" element={<EventDetails />} />
 
                         <Route path="/register" element={<Register />} />
 

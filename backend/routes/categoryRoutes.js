@@ -1,8 +1,10 @@
 
-const express = require('express');
+import express from 'express';
+import Category from '../models/Category.js';
+import checkUser from '../middlewares/authMiddleware.js';
+import checkAdmin from '../middlewares/adminMiddleware.js';
+
 const router = express.Router();
-const Category = require('../models/Category');
-const { protect, isAdmin } = require('../middlewares/authMiddleware'); 
 
 router.get('/', async (req, res) => {
   try {
@@ -15,7 +17,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.post('/', protect, isAdmin, async (req, res) => {
+router.post('/', checkUser, checkAdmin, async (req, res) => {
   try {
     const { name, description } = req.body;
     const category = await Category.create({ name, description });
@@ -25,4 +27,4 @@ router.post('/', protect, isAdmin, async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;
