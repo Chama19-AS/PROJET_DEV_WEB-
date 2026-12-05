@@ -17,7 +17,7 @@ export async function up({ context: queryInterface }) {
         eventId: {
             type: DataTypes.INTEGER,
             allowNull: false,
-            references: { model: "Events", key: "id" },
+            references: { model: "events", key: "id" },
             onDelete: "CASCADE",
         },
         status: {
