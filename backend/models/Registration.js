@@ -5,10 +5,10 @@ const Registration = connection.define("Registration", {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   userId: { type: DataTypes.INTEGER, allowNull: false },
   eventId: { type: DataTypes.INTEGER, allowNull: false },
-  status: { type: DataTypes.STRING, defaultValue: "active" }, // active ou cancelled
+  status: { type: DataTypes.STRING, defaultValue: "active" }, 
 }, {
   indexes: [
-    // empêche de s'inscrire 2 fois au même événement
+    
     { unique: true, fields: ["userId", "eventId"] },
   ],
 });

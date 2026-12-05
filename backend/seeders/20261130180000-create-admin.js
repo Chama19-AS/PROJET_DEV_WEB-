@@ -1,9 +1,7 @@
 
 import bcrypt from "bcryptjs";
-
 export async function up({ context: queryInterface }) {
     const hashedPassword = await bcrypt.hash("EventifyTest2026!", 10);
-
     await queryInterface.bulkInsert("users", [
         {
             first_name: "Admin",
@@ -17,7 +15,6 @@ export async function up({ context: queryInterface }) {
         },
     ]);
 }
-
 export async function down({ context: queryInterface }) {
     await queryInterface.bulkDelete("users", {
         email: "admin@eventify.test",

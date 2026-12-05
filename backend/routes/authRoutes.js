@@ -5,31 +5,29 @@ import jwt from "jsonwebtoken";
 
 const router = Router();
 
-// INSCRIPTION
+
 router.post("/register", async (req, res) => {
     try {
         const { first_name, last_name, email, password, dob } = req.body;
 
-        // Vérifier les champs obligatoires
+        
         if (!first_name || !last_name || !email || !password) {
             return res.status(400).json({
                 message: "Veuillez remplir tous les champs obligatoires."
             });
         }
 
-        // Nettoyer les informations
         const cleanEmail = email.trim().toLowerCase();
         const cleanFirstName = first_name.trim();
         const cleanLastName = last_name.trim();
 
-        // Vérifier le format de l'email
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
             return res.status(400).json({
                 message: "Adresse email invalide."
             });
         }
 
-        // Vérifier si l'utilisateur existe déjà
+       
         const existingUser = await User.findOne({
             where: { email: cleanEmail }
         });
@@ -40,7 +38,6 @@ router.post("/register", async (req, res) => {
             });
         }
 
-        // Créer l'utilisateur
         const user = await User.create({
             first_name: cleanFirstName,
             last_name: cleanLastName,
@@ -80,7 +77,6 @@ router.post("/register", async (req, res) => {
     }
 });
 
-// CONNEXION
 router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -90,9 +86,7 @@ router.post("/login", async (req, res) => {
                 message: "Veuillez saisir votre email et votre mot de passe."
             });
         }
-
         const cleanEmail = email.trim().toLowerCase();
-
         const user = await User.findOne({
             where: { email: cleanEmail }
         });
@@ -102,7 +96,6 @@ router.post("/login", async (req, res) => {
                 message: "Email ou mot de passe incorrect."
             });
         }
-
         const passwordIsValid = await user.comparePassword(password);
 
         if (!passwordIsValid) {
@@ -110,17 +103,14 @@ router.post("/login", async (req, res) => {
                 message: "Email ou mot de passe incorrect."
             });
         }
-
         if (!process.env.JWT_SECRET) {
             throw new Error("JWT_SECRET n'est pas configuré.");
         }
-
         const token = jwt.sign(
             { sub: user.id },
             process.env.JWT_SECRET,
             { expiresIn: "1h" }
         );
-
         return res.status(200).json({
             message: "Connexion réussie.",
             token
@@ -130,9 +120,8 @@ router.post("/login", async (req, res) => {
         console.error("Erreur connexion :", error);
 
         return res.status(500).json({
-            message: "Erreur interne du serveur."
+            message: "s/sErreur interne du serveur."
         });
     }
 });
-
 export default router;

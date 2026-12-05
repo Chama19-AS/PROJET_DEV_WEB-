@@ -10,7 +10,6 @@ const getAuthHeaders = () => {
   };
 };
 
-// Inscription
 export async function register(params) {
   const response = await fetch(`${API_URL}/auth/register`, {
     method: "POST",
@@ -27,7 +26,7 @@ export async function register(params) {
   return data;
 }
 
-// Connexion
+
 export async function login(params) {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
@@ -49,12 +48,12 @@ export async function login(params) {
   return data;
 }
 
-// Déconnexion
+
 export function logout() {
   localStorage.removeItem("token");
 }
 
-// Récupérer l'utilisateur connecté
+
 export async function getCurrentUser() {
   const response = await fetch(`${API_URL}/users/me`, {
     method: "GET",
@@ -70,7 +69,7 @@ export async function getCurrentUser() {
   return data;
 }
 
-// Modifier le profil
+
 export async function updateCurrentUser(params) {
   const response = await fetch(`${API_URL}/users/me`, {
     method: "PUT",
