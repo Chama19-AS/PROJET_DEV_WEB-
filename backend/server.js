@@ -2,7 +2,7 @@
 import express from "express";
 import cors from "cors";
 import connection from "./db.js";
-
+import registrationRoutes from "./routes/registrationRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 
@@ -17,6 +17,7 @@ app.use(express.json());
 
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
+app.use("/", registrationRoutes);
 
 const PORT = process.env.PORT || 3000;
 
