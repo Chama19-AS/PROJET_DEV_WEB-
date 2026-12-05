@@ -1,0 +1,64 @@
+.formulaire-evenement {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulaire-evenement h2 {
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.formulaire-evenement label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.formulaire-ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formulaire-boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ces styles servent aussi à la page Événements */
+.champ {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--white);
+}
+
+.bouton-principal {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.bouton-secondaire {
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+@media (max-width: 700px) {
+  .formulaire-ligne {
+    grid-template-columns: 1fr;
+  }
+}

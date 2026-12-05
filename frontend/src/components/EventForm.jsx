@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import './EventForm.css';
 
 export default function EventForm({ categories = [], initialData = null, onSubmit, onCancel }) {
   const [formData, setFormData] = useState({
@@ -50,64 +51,64 @@ export default function EventForm({ categories = [], initialData = null, onSubmi
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-white p-5 rounded-lg border shadow-sm">
-      <h2 className="text-lg font-bold">
+    <form onSubmit={handleSubmit} className="formulaire-evenement">
+      <h2>
         {initialData ? 'Modifier l’événement' : 'Créer un événement'}
       </h2>
 
       <div>
-        <label className="block text-sm font-medium mb-1">Titre</label>
+        <label>Titre</label>
         <input
           type="text"
           name="title"
           value={formData.title}
           onChange={handleChange}
           required
-          className="w-full border rounded px-3 py-2"
+          className="champ"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">Description</label>
+        <label>Description</label>
         <textarea
           name="description"
           value={formData.description}
           onChange={handleChange}
           rows="3"
           required
-          className="w-full border rounded px-3 py-2"
+          className="champ"
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="formulaire-ligne">
         <div>
-          <label className="block text-sm font-medium mb-1">Date et heure</label>
+          <label>Date et heure</label>
           <input
             type="datetime-local"
             name="date"
             value={formData.date}
             onChange={handleChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="champ"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Lieu</label>
+          <label>Lieu</label>
           <input
             type="text"
             name="location"
             value={formData.location}
             onChange={handleChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="champ"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="formulaire-ligne">
         <div>
-          <label className="block text-sm font-medium mb-1">Capacité</label>
+          <label>Capacité</label>
           <input
             type="number"
             name="capacity"
@@ -115,18 +116,18 @@ export default function EventForm({ categories = [], initialData = null, onSubmi
             value={formData.capacity}
             onChange={handleChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="champ"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Catégorie</label>
+          <label>Catégorie</label>
           <select
             name="categoryId"
             value={formData.categoryId}
             onChange={handleChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="champ"
           >
             <option value="">-- Choisir une catégorie --</option>
             {categories.map((cat) => (
@@ -138,19 +139,19 @@ export default function EventForm({ categories = [], initialData = null, onSubmi
         </div>
       </div>
 
-      <div className="flex justify-end gap-2 pt-2">
+      <div className="formulaire-boutons">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 rounded border text-gray-700 hover:bg-gray-100"
+            className="bouton-secondaire"
           >
             Annuler
           </button>
         )}
         <button
           type="submit"
-          className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+          className="bouton-principal"
         >
           {initialData ? 'Enregistrer' : 'Créer'}
         </button>

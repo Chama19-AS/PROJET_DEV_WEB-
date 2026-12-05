@@ -1,0 +1,89 @@
+.carte-evenement {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.carte-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.badge-categorie {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.carte-capacite {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.carte-titre {
+  color: var(--primary-dark);
+  margin: 0 0 8px;
+}
+
+.carte-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.carte-infos {
+  font-size: 14px;
+}
+
+.carte-infos p {
+  margin: 4px 0;
+}
+
+.carte-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.lien-details {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.carte-boutons {
+  display: flex;
+  gap: 8px;
+}
+
+.bouton-modifier,
+.bouton-supprimer {
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.bouton-modifier {
+  background: var(--secondary);
+}
+
+.bouton-supprimer {
+  background: var(--error);
+}

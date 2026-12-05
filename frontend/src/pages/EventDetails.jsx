@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getEventById } from '../services/eventService';
 import RegisterButton from '../components/RegisterButton';
+import './Events.css';
+import '../components/EventCard.css';
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -16,8 +18,8 @@ export default function EventDetails() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <div className="p-8 text-gray-500">Chargement de l’événement...</div>;
-  if (error) return <div className="p-8 text-red-600">{error}</div>;
+  if (loading) return <div className="message-vide">Chargement de l’événement...</div>;
+  if (error) return <div className="message-erreur">{error}</div>;
   if (!event) return null;
 
   const formattedDate = new Date(event.date).toLocaleString('fr-FR', {
@@ -26,31 +28,31 @@ export default function EventDetails() {
   });
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-      <Link to="/events" className="text-sm text-blue-600 hover:underline">
+    <div className="page-detail">
+      <Link to="/events" className="lien-retour">
         ← Retour aux événements
       </Link>
 
-      <div className="bg-white border rounded-xl p-6 shadow-sm space-y-4">
-        <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-blue-100 text-blue-800">
+      <div className="detail-carte">
+        <span className="badge-categorie">
           {event.category?.name || 'Sans catégorie'}
         </span>
 
-        <h1 className="text-2xl font-bold text-gray-900">{event.title}</h1>
-        <p className="text-gray-700 whitespace-pre-line">{event.description}</p>
+        <h1>{event.title}</h1>
+        <p className="detail-description">{event.description}</p>
 
-        <div className="border-t pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div className="detail-infos">
           <div>
-            <span className="block text-gray-500">Date et heure</span>
-            <strong className="text-gray-900">{formattedDate}</strong>
+            <span className="detail-label">Date et heure</span>
+            <strong>{formattedDate}</strong>
           </div>
           <div>
-            <span className="block text-gray-500">Lieu</span>
-            <strong className="text-gray-900">{event.location}</strong>
+            <span className="detail-label">Lieu</span>
+            <strong>{event.location}</strong>
           </div>
           <div>
-            <span className="block text-gray-500">Capacité totale</span>
-            <strong className="text-gray-900">{event.capacity} places</strong>
+            <span className="detail-label">Capacité totale</span>
+            <strong>{event.capacity} places</strong>
           </div>
         </div>
         <RegisterButton eventId={event.id} />

@@ -9,6 +9,7 @@ import {
 } from '../services/eventService';
 import EventCard from '../components/EventCard';
 import EventForm from '../components/EventForm';
+import './Events.css';
 
 export default function Events() {
   const [events, setEvents] = useState([]);
@@ -80,9 +81,9 @@ export default function Events() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-gray-900">Catalogue des événements</h1>
+    <div className="page-evenements">
+      <div className="evenements-entete">
+        <h1>Catalogue des événements</h1>
 
         {isAdmin && (
           <button
@@ -91,7 +92,7 @@ export default function Events() {
               setEditingEvent(null);
               setShowForm((prev) => !prev);
             }}
-            className="px-4 py-2 rounded bg-blue-600 text-white font-medium hover:bg-blue-700"
+            className="bouton-principal"
           >
             {showForm ? 'Fermer le formulaire' : '+ Nouvel événement'}
           </button>
@@ -111,19 +112,19 @@ export default function Events() {
       )}
 
       {/* Barre de recherche et filtres */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-lg border">
+      <div className="filtres">
         <input
           type="text"
           placeholder="Rechercher un titre, lieu..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="border rounded px-3 py-2 bg-white"
+          className="champ"
         />
 
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="border rounded px-3 py-2 bg-white"
+          className="champ"
         >
           <option value="">Toutes les catégories</option>
           {categories.map((cat) => (
@@ -137,26 +138,26 @@ export default function Events() {
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="border rounded px-3 py-2 bg-white"
+          className="champ"
         />
 
         <button
           type="button"
           onClick={handleResetFilters}
-          className="border rounded px-3 py-2 bg-white text-gray-700 hover:bg-gray-100"
+          className="bouton-secondaire"
         >
           Réinitialiser
         </button>
       </div>
 
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="message-erreur">{error}</p>}
 
       {loading ? (
-        <p className="text-gray-500">Chargement...</p>
+        <p className="message-vide">Chargement...</p>
       ) : events.length === 0 ? (
-        <p className="text-gray-500">Aucun événement ne correspond à vos critères.</p>
+        <p className="message-vide">Aucun événement ne correspond à vos critères.</p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="liste-evenements">
           {events.map((event) => (
             <EventCard
               key={event.id}
