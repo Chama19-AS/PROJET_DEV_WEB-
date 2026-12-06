@@ -30,11 +30,16 @@ User.init({
         type: DataTypes.STRING,
         allowNull: false,
         validate: {
-            is: {
-                args: /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{6,32}$/,
-                msg: "Le mot de passe doit contenir 6 à 32 caractères avec une minuscule, une majuscule, un chiffre et un caractère spécial"
+            isStrongPassword(value) {
+                if (value.startsWith("$2b$") || value.startsWith("$2a$") || value.startsWith("$2y$")) {
+                    return;
+                }
+
+                if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{6,32}$/.test(value)) {
+                    throw new Error("Le mot de passe doit contenir 6 à 32 caractères avec une minuscule, une majuscule, un chiffre et un caractère spécial");
+                }
             }
-        }
+}
     },
     dob: {
         type: DataTypes.DATEONLY,

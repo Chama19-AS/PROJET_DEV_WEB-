@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   getEvents,
   getCategories,
@@ -10,6 +10,7 @@ import {
 import EventCard from '../components/EventCard';
 import EventForm from '../components/EventForm';
 import './Events.css';
+import { getCurrentUser } from '../services/authService';
 
 export default function Events() {
   const [events, setEvents] = useState([]);
@@ -24,30 +25,47 @@ export default function Events() {
   const [showForm, setShowForm] = useState(false);
   const [editingEvent, setEditingEvent] = useState(null);
 
-  // Adaptation selon le rôle stocké (à relier à votre AuthContext si disponible)
-  const user = JSON.parse(localStorage.getItem('user') || 'null');
-  const isAdmin = user?.role === 'admin';
+  // Récupération sécurisée de l'utilisateur connecté
+  const [isAdmin, setIsAdmin] = useState(false);
 
-  const fetchData = async () => {
+useEffect(() => {
+  async function checkAdmin() {
+    try {
+      const user = await getCurrentUser();
+      setIsAdmin(user.role === "ADMIN");
+    } catch {
+      setIsAdmin(false);
+    }
+  }
+
+  if (localStorage.getItem("token")) {
+    checkAdmin();
+  }
+}, []);
+
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       setError('');
+
       const [eventsData, categoriesData] = await Promise.all([
         getEvents({ search, categoryId, date }),
         getCategories(),
       ]);
+
       setEvents(eventsData);
       setCategories(categoriesData);
+      console.log("Catégories récupérées :", categoriesData);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Erreur lors du chargement des événements.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, categoryId, date]);
 
   useEffect(() => {
     fetchData();
-  }, [search, categoryId, date]);
+  }, [fetchData]);
 
   const handleSaveEvent = async (formData) => {
     try {
@@ -56,24 +74,26 @@ export default function Events() {
       } else {
         await createEvent(formData);
       }
+
       setShowForm(false);
       setEditingEvent(null);
-      fetchData();
+      await fetchData();
     } catch (err) {
-      alert(err.message);
+      alert(err.message || 'Impossible d’enregistrer cet événement.');
     }
   };
-
   const handleDeleteEvent = async (id) => {
     if (!window.confirm('Supprimer cet événement ?')) return;
+
     try {
       await deleteEvent(id);
-      fetchData();
+      await fetchData();
     } catch (err) {
-      alert(err.message);
+      alert(err.message || 'Impossible de supprimer cet événement.');
     }
   };
 
+  // Réinitialisation des filtres
   const handleResetFilters = () => {
     setSearch('');
     setCategoryId('');
@@ -127,6 +147,7 @@ export default function Events() {
           className="champ"
         >
           <option value="">Toutes les catégories</option>
+
           {categories.map((cat) => (
             <option key={cat.id} value={cat.id}>
               {cat.name}
@@ -155,7 +176,9 @@ export default function Events() {
       {loading ? (
         <p className="message-vide">Chargement...</p>
       ) : events.length === 0 ? (
-        <p className="message-vide">Aucun événement ne correspond à vos critères.</p>
+        <p className="message-vide">
+          Aucun événement ne correspond à vos critères.
+        </p>
       ) : (
         <div className="liste-evenements">
           {events.map((event) => (

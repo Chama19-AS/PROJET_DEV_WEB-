@@ -10,7 +10,6 @@ function Login() {
         email: "",
         password: "",
     });
-
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const [loading, setLoading] = useState(false);
@@ -26,7 +25,6 @@ function Login() {
 
     async function handleSubmit(event) {
         event.preventDefault();
-
         setError("");
         setSuccess("");
         setLoading(true);
@@ -36,6 +34,7 @@ function Login() {
                 email: formData.email.trim(),
                 password: formData.password,
             });
+            console.log("TOKEN APRÈS CONNEXION :", localStorage.getItem("token"));
 
             navigate("/");
 

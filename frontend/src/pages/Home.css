@@ -1,0 +1,102 @@
+
+.home-page {
+    background: #fffaf3;
+    color: #28204d;
+}
+
+.home-hero {
+    padding: 60px 9%;
+    background: #f1eaff;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-label, .section-label {
+    color: #7951c8;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero-content h1 { font-size: 38px; }
+.hero-content h1 span { color: #8956d9; }
+.hero-content p, .home-section-heading p,
+.how-card p, .home-cta p { color: #666; line-height: 1.6; }
+
+.hero-buttons { display: flex; gap: 12px; margin-top: 20px; }
+
+.hero-button, .cta-button {
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary { background: #7951c8; color: white; }
+.secondary { background: white; color: #7951c8; }
+
+.home-events, .home-how { padding: 50px 9%; }
+
+.home-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.see-all-link, .empty-link {
+    color: #7951c8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-events-grid, .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.home-empty, .how-card {
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.home-empty { margin-top: 20px; }
+.home-empty p { color: #666; }
+.home-message { text-align: center; padding: 20px; }
+.error { color: #c0392b; }
+
+.home-how { background: #f5f0fc; }
+.how-heading { text-align: center; }
+.how-icon { font-size: 30px; }
+.how-card h3 { color: #7951c8; }
+
+.home-cta {
+    margin: 50px 9%;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #7951c8;
+    color: white;
+    border-radius: 10px;
+}
+
+.home-cta p { color: white; }
+.cta-button { background: #ffad70; color: #28204d; }
+
+@media (max-width: 768px) {
+    .home-events-grid, .how-grid { grid-template-columns: 1fr 1fr; }
+    .home-hero, .home-events, .home-how { padding: 35px 6%; }
+}
+
+@media (max-width: 500px) {
+    .home-events-grid, .how-grid { grid-template-columns: 1fr; }
+    .home-section-heading, .home-cta { flex-direction: column; align-items: flex-start; }
+    .hero-content h1 { font-size: 30px; }
+}

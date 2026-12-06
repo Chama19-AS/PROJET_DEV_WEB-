@@ -26,6 +26,8 @@ function ProtectedRoute({ children, allowedRoles }) {
                 // Le backend peut renvoyer directement l'utilisateur
                 // ou le placer dans une propriété "user".
                 const currentUser = data.user ?? data;
+                console.log("Utilisateur connecté :", currentUser);
+                console.log("Rôle reçu :", currentUser.role);
 
                 if (active) {
                     setUser(currentUser);
@@ -64,10 +66,10 @@ function ProtectedRoute({ children, allowedRoles }) {
         );
     }
 
-    if (
-        allowedRoles &&
-        !allowedRoles.includes(user.role)
-    ) {
+   if (
+    allowedRoles &&
+    !allowedRoles.includes(String(user.role || "").toUpperCase())
+) {
         return <Navigate to="/" replace />;
     }
 
