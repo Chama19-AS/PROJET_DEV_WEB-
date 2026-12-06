@@ -1,0 +1,98 @@
+
+.page-evenements {
+  padding: 30px 6%;
+}
+
+.page-evenements h1 {
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.evenements-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filtres {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.liste-evenements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.message-erreur {
+  color: var(--error);
+}
+
+.message-vide {
+  color: var(--text-secondary);
+}
+
+
+.page-detail {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 6%;
+}
+
+.lien-retour {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.detail-carte {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 16px;
+}
+
+.detail-carte h1 {
+  color: var(--primary-dark);
+  margin: 12px 0;
+}
+
+.detail-description {
+  color: var(--text-secondary);
+  white-space: pre-line;
+}
+
+.detail-infos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin: 20px 0;
+}
+
+.detail-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .filtres {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-infos {
+    grid-template-columns: 1fr;
+  }
+}
